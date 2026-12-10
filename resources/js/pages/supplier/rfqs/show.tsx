@@ -20,6 +20,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { formatDate } from '@/lib/format';
 import { show as productShow } from '@/routes/products';
 import supplierRfqs from '@/routes/supplier/rfqs';
+import { SelectField } from '@/components/select-field';
 
 type QuoteData = {
     id: number;
@@ -161,7 +162,7 @@ export default function SupplierRfq({
                                         <Label htmlFor="currency">
                                             Currency
                                         </Label>
-                                        <select
+                                        <SelectField
                                             id="currency"
                                             className={selectClass}
                                             value={data.currency}
@@ -177,7 +178,7 @@ export default function SupplierRfq({
                                                     {currency}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </SelectField>
                                     </div>
                                 </div>
                                 <TierEditor

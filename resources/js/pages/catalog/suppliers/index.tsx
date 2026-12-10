@@ -82,11 +82,11 @@ export default function SuppliersIndex({
                     No suppliers match.
                 </p>
             ) : (
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
                     {suppliers.data.map((supplier) => (
                         <li
                             key={supplier.id}
-                            className="sf-panel flex gap-3 p-4 focus-within:ring-2 focus-within:ring-ring"
+                            className="sf-panel flex min-w-0 flex-col gap-2 p-3 focus-within:ring-2 focus-within:ring-ring sm:flex-row sm:gap-3 sm:p-4"
                             style={hueStyle(supplier.slug)}
                         >
                             <span className="sf-avatar" aria-hidden="true">
@@ -103,7 +103,7 @@ export default function SuppliersIndex({
                             <div className="min-w-0 space-y-1 text-sm">
                                 <Link
                                     href={supplierShow(supplier.slug)}
-                                    className="font-medium hover:underline"
+                                    className="font-medium break-words hover:underline"
                                 >
                                     {supplier.name}
                                 </Link>

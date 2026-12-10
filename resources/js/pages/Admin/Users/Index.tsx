@@ -287,26 +287,23 @@ export default function Index({ users, filters, assignableRoles = [] }: Props) {
             return;
         }
 
-        const promise = new Promise<void>((resolve, reject) => {
-            // Files need a POST body; Laravel reads it as the PUT route.
-            editForm.transform((data) => ({ ...data, _method: 'put' }));
-            editForm.post(`/admin/users/${editUser.id}`, {
-                forceFormData: true,
-                preserveScroll: true,
-                onSuccess: () => {
-                    closeEditModal();
-                    resolve();
-                },
-                onError: (errors) => reject(errors),
-            });
-        });
+        const toastId = toast.loading('Saving changes...');
 
-        toast.promise(promise, {
-            loading: 'Saving changes...',
-            success: `${editUser.name} has been updated.`,
-            error: (errors: Record<string, string>) =>
-                Object.values(errors ?? {})[0] ??
-                'Please check the form for errors.',
+        // Files need a POST body; Laravel reads it as the PUT route.
+        editForm.transform((data) => ({ ...data, _method: 'put' }));
+        editForm.post(`/admin/users/${editUser.id}`, {
+            forceFormData: true,
+            preserveScroll: true,
+            onSuccess: () => {
+                toast.dismiss(toastId);
+                closeEditModal();
+            },
+            onError: (errors) =>
+                toast.error(
+                    Object.values(errors ?? {})[0] ??
+                        'Please check the form for errors.',
+                    { id: toastId },
+                ),
         });
     };
 
@@ -315,20 +312,16 @@ export default function Index({ users, filters, assignableRoles = [] }: Props) {
             ? `/admin/users/${user.id}/deactivate`
             : `/admin/users/${user.id}/activate`;
 
-        promiseAction(url, {
+        void promiseAction(url, {
             loading: user.is_active
                 ? 'Deactivating user...'
                 : 'Activating user...',
-            success: user.is_active
-                ? `${user.name} has been deactivated.`
-                : `${user.name} has been activated.`,
         });
     };
 
     const approveUser = (user: User) =>
         promiseAction(`/admin/users/${user.id}/approve`, {
             loading: 'Approving account...',
-            success: `${user.name} is approved and has been emailed.`,
         });
 
     const rejectUser = (event: FormEvent) => {
@@ -341,7 +334,6 @@ export default function Index({ users, filters, assignableRoles = [] }: Props) {
         promiseAction(`/admin/users/${rejectTarget.id}/reject`, {
             data: { reason: rejectReason },
             loading: 'Saving...',
-            success: `${rejectTarget.name} was turned down and has been emailed.`,
             error: 'Give a reason.',
         }).then(
             () => {
@@ -367,10 +359,9 @@ export default function Index({ users, filters, assignableRoles = [] }: Props) {
             return;
         }
 
-        promiseAction(`/admin/users/${deleteUser.id}`, {
+        void promiseAction(`/admin/users/${deleteUser.id}`, {
             method: 'delete',
             loading: 'Deleting user...',
-            success: `${deleteUser.name} has been deleted.`,
         });
 
         setDeleteUser(null);
@@ -613,27 +604,27 @@ export default function Index({ users, filters, assignableRoles = [] }: Props) {
                                                         {user.status ===
                                                             'approved' &&
                                                             !user.is_protected && (
-                                                            <Button
-                                                                size="icon"
-                                                                variant="outline"
-                                                                title={
-                                                                    user.is_active
-                                                                        ? 'deactivate'
-                                                                        : 'activate'
-                                                                }
-                                                                onClick={() =>
-                                                                    setToggleTarget(
-                                                                        user,
-                                                                    )
-                                                                }
-                                                            >
-                                                                {user.is_active ? (
-                                                                    <UserX className="h-4 w-4" />
-                                                                ) : (
-                                                                    <UserCheck className="h-4 w-4" />
-                                                                )}
-                                                            </Button>
-                                                        )}
+                                                                <Button
+                                                                    size="icon"
+                                                                    variant="outline"
+                                                                    title={
+                                                                        user.is_active
+                                                                            ? 'deactivate'
+                                                                            : 'activate'
+                                                                    }
+                                                                    onClick={() =>
+                                                                        setToggleTarget(
+                                                                            user,
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    {user.is_active ? (
+                                                                        <UserX className="h-4 w-4" />
+                                                                    ) : (
+                                                                        <UserCheck className="h-4 w-4" />
+                                                                    )}
+                                                                </Button>
+                                                            )}
 
                                                         {user.is_protected ? (
                                                             <Badge

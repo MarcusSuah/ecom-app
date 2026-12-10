@@ -18,6 +18,7 @@ import {
 import { cn } from '@/lib/utils';
 import auditRoutes from '@/routes/admin/audit-logs';
 import type { Paginated } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type Values = Record<string, unknown> | null;
 
@@ -150,7 +151,7 @@ export default function AuditLogsIndex({
                                     aria-label="Search the audit log"
                                 />
                             </div>
-                            <select
+                            <SelectField
                                 aria-label="Action"
                                 value={filters.action}
                                 onChange={(event) =>
@@ -162,8 +163,8 @@ export default function AuditLogsIndex({
                                 <option value="create">Created</option>
                                 <option value="update">Updated</option>
                                 <option value="delete">Deleted</option>
-                            </select>
-                            <select
+                            </SelectField>
+                            <SelectField
                                 aria-label="Record type"
                                 value={filters.module}
                                 onChange={(event) =>
@@ -177,7 +178,7 @@ export default function AuditLogsIndex({
                                         {module.replaceAll('_', ' ')}
                                     </option>
                                 ))}
-                            </select>
+                            </SelectField>
                             <div className="grid gap-1">
                                 <Label htmlFor="audit-from" className="sr-only">
                                     From

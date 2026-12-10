@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { show as productShow } from '@/routes/products';
 import productRoutes from '@/routes/supplier/products';
 import type { ProductStatus } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type Tier = { min_qty: number | string; unit_price: string };
 
@@ -242,7 +243,7 @@ export default function ProductForm({
                         <div className="grid gap-4 sm:grid-cols-2">
                             <div className="grid gap-2">
                                 <Label htmlFor="category_id">Category</Label>
-                                <select
+                                <SelectField
                                     id="category_id"
                                     className={selectClass}
                                     value={data.category_id}
@@ -263,7 +264,7 @@ export default function ProductForm({
                                             {category.name}
                                         </option>
                                     ))}
-                                </select>
+                                </SelectField>
                                 <InputError message={errors.category_id} />
                             </div>
                             <div className="grid gap-2">
@@ -311,7 +312,7 @@ export default function ProductForm({
                         <div className="grid gap-4 sm:grid-cols-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="unit">Unit</Label>
-                                <select
+                                <SelectField
                                     id="unit"
                                     className={selectClass}
                                     value={data.unit}
@@ -327,7 +328,7 @@ export default function ProductForm({
                                             {unit.label}
                                         </option>
                                     ))}
-                                </select>
+                                </SelectField>
                             </div>
                             <div className="grid gap-2">
                                 <Label htmlFor="moq">Minimum order (MOQ)</Label>
@@ -475,7 +476,7 @@ export default function ProductForm({
                             </div>
                             <div className="grid gap-1">
                                 <Label htmlFor="currency">Currency</Label>
-                                <select
+                                <SelectField
                                     id="currency"
                                     className={selectClass}
                                     value={data.currency}
@@ -488,7 +489,7 @@ export default function ProductForm({
                                             {currency}
                                         </option>
                                     ))}
-                                </select>
+                                </SelectField>
                             </div>
                         </div>
                         <InputError message={tierErrors.tiers} />

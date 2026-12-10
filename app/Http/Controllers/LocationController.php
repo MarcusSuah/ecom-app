@@ -21,7 +21,10 @@ class LocationController extends Controller
      */
     public function update(LocationRequest $request): RedirectResponse
     {
-        CustomerLocation::set($request, $request->location());
+        $location = $request->location();
+        CustomerLocation::set($request, $location);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => "Delivering to {$location['label']}."]);
 
         return back();
     }
@@ -34,6 +37,8 @@ class LocationController extends Controller
         Gate::authorize('update', $address);
 
         CustomerLocation::set($request, CustomerLocation::fromAddress($address));
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => "Delivering to {$address->label}."]);
 
         return back();
     }
@@ -85,6 +90,8 @@ class LocationController extends Controller
         Address::query()->where('user_id', $request->user()->id)->update(['is_default' => false]);
         $address->forceFill(['is_default' => true])->save();
 
+        Inertia::flash('toast', ['type' => 'success', 'message' => "{$address->label} is now your default address."]);
+
         return back();
     }
 
@@ -98,6 +105,8 @@ class LocationController extends Controller
         if ($wasInUse) {
             CustomerLocation::forget($request);
         }
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => "{$address->label} was removed from your addresses."]);
 
         return back();
     }

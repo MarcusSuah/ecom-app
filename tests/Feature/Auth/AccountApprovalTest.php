@@ -66,7 +66,8 @@ it('lets marketplace admins approve an account, which then gets in', function ()
     $user = pendingMember();
     $admin = userWithRole(Role::ADMIN);
 
-    $this->actingAs($admin)->post(route('admin.users.approve', $user))->assertRedirect();
+    $this->actingAs($admin)->post(route('admin.users.approve', $user))->assertRedirect()
+        ->assertInertiaFlash('toast.message', "{$user->name} is approved and has been emailed.");
 
     expect($user->fresh())->status->toBe(UserStatus::APPROVED)->approved_by->toBe($admin->id);
     Notification::assertSentTo($user, AccountReviewed::class, fn (AccountReviewed $notification) => $notification->approved);

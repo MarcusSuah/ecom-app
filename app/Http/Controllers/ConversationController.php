@@ -61,14 +61,18 @@ class ConversationController extends Controller
 
     /**
      * The chat dialog (open-chat-button): starts or reuses the conversation
-     * and returns it with the seller's details, without leaving the page.
+     * and returns it with the seller's details, without leaving the page:
+     * 201 Created when this request started the chat, 200 when it reused one.
      */
     public function open(Request $request, StartConversation $startConversation, MarkConversationRead $markRead): JsonResponse
     {
         $conversation = $this->start($request, $startConversation);
         $markRead->handle($conversation, $request->user());
 
-        return response()->json($this->payload($conversation, $request->user()));
+        return response()->json(
+            $this->payload($conversation, $request->user()),
+            $conversation->wasRecentlyCreated ? JsonResponse::HTTP_CREATED : JsonResponse::HTTP_OK,
+        );
     }
 
     /**
@@ -88,7 +92,11 @@ class ConversationController extends Controller
      */
     public function store(Request $request, StartConversation $startConversation): RedirectResponse
     {
-        return to_route('conversations.show', $this->start($request, $startConversation));
+        $conversation = $this->start($request, $startConversation);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => $conversation->wasRecentlyCreated ? 'Conversation started.' : 'Conversation opened.']);
+
+        return to_route('conversations.show', $conversation);
     }
 
     private function start(Request $request, StartConversation $startConversation): Conversation
@@ -126,8 +134,10 @@ class ConversationController extends Controller
         $sendMessage->handle($conversation, $request->user(), $validated['body'] ?? null, $request->file('attachment'));
 
         if ($request->expectsJson() && ! $request->header('X-Inertia')) {
-            return response()->json($this->payload($conversation->refresh(), $request->user()));
+            return response()->json($this->payload($conversation->refresh(), $request->user()), JsonResponse::HTTP_CREATED);
         }
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Message sent.']);
 
         return back();
     }

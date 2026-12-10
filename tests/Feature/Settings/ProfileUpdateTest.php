@@ -61,10 +61,12 @@ test('user can delete their account', function () {
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('home'));
+        ->assertRedirect(route('home'))
+        ->assertInertiaFlash('toast.message', 'Your account has been deleted.');
 
     $this->assertGuest();
-    expect($user->fresh())->toBeNull();
+    // Accounts are soft deleted so their orders and messages keep their author.
+    $this->assertSoftDeleted($user);
 });
 
 test('correct password must be provided to delete account', function () {

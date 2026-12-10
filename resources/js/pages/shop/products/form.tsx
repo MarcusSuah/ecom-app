@@ -17,6 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import productRoutes from '@/routes/shop/products';
+import { SelectField } from '@/components/select-field';
 
 type Props = {
     product: {
@@ -108,7 +109,7 @@ export default function ShopItemForm({
                             </div>
                             <div className="grid gap-2">
                                 <Label htmlFor="category_id">Category</Label>
-                                <select
+                                <SelectField
                                     id="category_id"
                                     name="category_id"
                                     className={selectClass}
@@ -124,7 +125,7 @@ export default function ShopItemForm({
                                             {category.name}
                                         </option>
                                     ))}
-                                </select>
+                                </SelectField>
                                 <InputError message={errors.category_id} />
                             </div>
                             <div className="grid gap-4 sm:grid-cols-2">

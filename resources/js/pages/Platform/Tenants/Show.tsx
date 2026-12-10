@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label';
 import { formatDate } from '@/lib/format';
 import tenantRoutes from '@/routes/platform/tenants';
 import type { BillingOverview } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type Props = BillingOverview & {
     tenant: {
@@ -87,7 +88,7 @@ export default function TenantShow({
                                         <Label htmlFor="default_currency">
                                             Default currency
                                         </Label>
-                                        <select
+                                        <SelectField
                                             id="default_currency"
                                             name="default_currency"
                                             className={selectClass}
@@ -100,11 +101,11 @@ export default function TenantShow({
                                                     {currency}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </SelectField>
                                     </div>
                                     <div className="grid gap-2">
                                         <Label htmlFor="status">Status</Label>
-                                        <select
+                                        <SelectField
                                             id="status"
                                             name="status"
                                             className={selectClass}
@@ -119,7 +120,7 @@ export default function TenantShow({
                                                     {status}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </SelectField>
                                         <InputError message={errors.status} />
                                     </div>
                                 </div>
@@ -182,7 +183,7 @@ export default function TenantShow({
                                                 <Label htmlFor="plan_id">
                                                     Plan
                                                 </Label>
-                                                <select
+                                                <SelectField
                                                     id="plan_id"
                                                     name="plan_id"
                                                     className={selectClass}
@@ -195,7 +196,7 @@ export default function TenantShow({
                                                             {plan.name}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </SelectField>
                                             </div>
                                             <div className="grid gap-1">
                                                 <Label htmlFor="periods">

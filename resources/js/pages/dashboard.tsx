@@ -19,8 +19,12 @@ import {
     Wallet,
 } from 'lucide-react';
 import {
+    comparisonLabel,
+    formatMoney,
     KpiCard,
+    KpiGrid,
     OrdersChart,
+    percentChange,
     RangePicker,
     RevenueChart,
     StatusChart,
@@ -235,13 +239,23 @@ export default function Dashboard({
                         >
                             Your business
                         </h2>
-                        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                        <KpiGrid className="sm:grid-cols-2 xl:grid-cols-4">
                             <KpiCard
                                 icon={CircleDollarSign}
                                 color="green"
                                 label="Revenue"
                                 value={seller.kpis.revenue_formatted}
                                 change={seller.kpis.revenue_change}
+                                changeLabel={comparisonLabel(range)}
+                                previous={formatMoney(
+                                    seller.trend.previous_revenue,
+                                    currency,
+                                    currencySubunits,
+                                    true,
+                                )}
+                                sparkline={seller.trend.points.map(
+                                    (point) => point.revenue,
+                                )}
                                 hint="paid orders"
                             />
                             <KpiCard
@@ -250,6 +264,11 @@ export default function Dashboard({
                                 label="Orders"
                                 value={seller.kpis.orders.toLocaleString()}
                                 change={seller.kpis.orders_change}
+                                changeLabel={comparisonLabel(range)}
+                                previous={seller.trend.previous_orders.toLocaleString()}
+                                sparkline={seller.trend.points.map(
+                                    (point) => point.orders,
+                                )}
                                 hint={
                                     seller.kpis.average_order
                                         ? `avg ${seller.kpis.average_order}`
@@ -258,7 +277,7 @@ export default function Dashboard({
                             />
                             <Link
                                 href={sellerOrders()}
-                                className="rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                className="block h-full rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                             >
                                 <KpiCard
                                     icon={Hourglass}
@@ -275,7 +294,7 @@ export default function Dashboard({
                             </Link>
                             <Link
                                 href={sellerPayouts()}
-                                className="rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                className="block h-full rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                             >
                                 <KpiCard
                                     icon={Wallet}
@@ -285,8 +304,8 @@ export default function Dashboard({
                                     hint={`${seller.kpis.payouts_paid} paid this period`}
                                 />
                             </Link>
-                        </div>
-                        <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+                        </KpiGrid>
+                        <KpiGrid className="grid-cols-2 xl:grid-cols-4">
                             <KpiCard
                                 icon={PackageCheck}
                                 color="teal"
@@ -335,7 +354,7 @@ export default function Dashboard({
                                     value={seller.kpis.awaiting_payment}
                                 />
                             )}
-                        </div>
+                        </KpiGrid>
 
                         <div className="grid gap-4 lg:grid-cols-2">
                             <RevenueChart
@@ -411,21 +430,35 @@ export default function Dashboard({
                     <h2 id="buying-heading" className="text-lg font-semibold">
                         Your buying
                     </h2>
-                    <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+                    <KpiGrid className="grid-cols-2 xl:grid-cols-4">
                         <KpiCard
                             icon={ShoppingBag}
-                            // color="green"
+                            color="green"
                             label="Spent"
                             value={buyer.kpis.spent}
+                            change={percentChange(
+                                buyer.trend.revenue,
+                                buyer.trend.previous_revenue,
+                            )}
+                            changeLabel={comparisonLabel(range)}
+                            previous={formatMoney(
+                                buyer.trend.previous_revenue,
+                                currency,
+                                currencySubunits,
+                                true,
+                            )}
+                            sparkline={buyer.trend.points.map(
+                                (point) => point.revenue,
+                            )}
                             hint={`${buyer.kpis.orders} orders this period`}
                         />
                         <Link
                             href={ordersIndex()}
-                            className="rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                            className="block h-full rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                         >
                             <KpiCard
                                 icon={AlertTriangle}
-                                // color="rose"
+                                color="rose"
                                 label="Awaiting your payment"
                                 value={buyer.kpis.awaiting_payment}
                                 tone={
@@ -437,23 +470,23 @@ export default function Dashboard({
                         </Link>
                         <KpiCard
                             icon={Truck}
-                            // color="slate"
+                            color="sky"
                             label="On the way"
                             value={buyer.kpis.on_the_way}
                         />
                         <Link
                             href={rfqsIndex()}
-                            className="rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                            className="block h-full rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                         >
                             <KpiCard
                                 icon={ClipboardList}
-                                // color="violet"
+                                color="violet"
                                 label="Open requests"
                                 value={buyer.kpis.rfqs_open}
                                 hint={`${buyer.kpis.quotes_waiting} quotes to compare`}
                             />
                         </Link>
-                    </div>
+                    </KpiGrid>
                     {!seller && (
                         <RevenueChart
                             trend={buyer.trend}

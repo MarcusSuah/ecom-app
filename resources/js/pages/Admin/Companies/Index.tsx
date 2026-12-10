@@ -30,6 +30,7 @@ import { VerifiedBadge } from '@/components/verified-badge';
 import { usePermissions } from '@/hooks/use-permissions';
 import companyRoutes from '@/routes/admin/companies';
 import type { CompanySummary, Paginated } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type Row = CompanySummary & {
     owner: { name: string; email: string };
@@ -92,7 +93,7 @@ export default function CompaniesIndex({
                     </div>
                     <div className="grid gap-1">
                         <Label htmlFor="type">Type</Label>
-                        <select
+                        <SelectField
                             id="type"
                             className={selectClass}
                             value={filters.type}
@@ -103,7 +104,7 @@ export default function CompaniesIndex({
                             <option value="">All</option>
                             <option value="supplier">Suppliers</option>
                             <option value="shop">Shops</option>
-                        </select>
+                        </SelectField>
                     </div>
                     <label className="flex items-center gap-2 pb-2 text-sm">
                         <Switch
@@ -392,7 +393,7 @@ export default function CompaniesIndex({
                                 <>
                                     <div className="grid gap-2">
                                         <Label htmlFor="plan_id">Plan</Label>
-                                        <select
+                                        <SelectField
                                             id="plan_id"
                                             name="plan_id"
                                             className={selectClass}
@@ -406,7 +407,7 @@ export default function CompaniesIndex({
                                                     {plan.name}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </SelectField>
                                         <InputError message={errors.plan_id} />
                                     </div>
                                     <div className="grid gap-2">

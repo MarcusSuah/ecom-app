@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import tenantRoutes from '@/routes/platform/tenants';
 import type { Plan } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 const selectClass =
     'h-9 rounded-md border border-input bg-transparent px-3 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
@@ -74,7 +75,7 @@ export default function CreateTenant({
                                     <Label htmlFor="default_currency">
                                         Default currency
                                     </Label>
-                                    <select
+                                    <SelectField
                                         id="default_currency"
                                         name="default_currency"
                                         className={selectClass}
@@ -85,7 +86,7 @@ export default function CreateTenant({
                                                 {currency}
                                             </option>
                                         ))}
-                                    </select>
+                                    </SelectField>
                                     <InputError
                                         message={errors.default_currency}
                                     />
@@ -145,7 +146,7 @@ export default function CreateTenant({
 
                             <div className="grid gap-2">
                                 <Label htmlFor="plan_id">Platform plan</Label>
-                                <select
+                                <SelectField
                                     id="plan_id"
                                     name="plan_id"
                                     className={selectClass}
@@ -159,7 +160,7 @@ export default function CreateTenant({
                                                 : ''}
                                         </option>
                                     ))}
-                                </select>
+                                </SelectField>
                                 <InputError message={errors.plan_id} />
                             </div>
 

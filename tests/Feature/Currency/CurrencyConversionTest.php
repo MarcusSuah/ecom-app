@@ -69,7 +69,9 @@ it('keeps the previous rates when the fetch fails', function () {
 });
 
 it('remembers the chosen currency for guests and on the account', function () {
-    $this->put(route('currency.update'), ['currency' => 'USD'])->assertSessionHasNoErrors();
+    $this->put(route('currency.update'), ['currency' => 'USD'])
+        ->assertSessionHasNoErrors()
+        ->assertInertiaFlash('toast.message', 'Prices are now shown in USD.');
     $this->get(route('products.index'))->assertInertia(fn (Assert $page) => $page->where('currency.display', 'USD'));
 
     $member = User::factory()->create();

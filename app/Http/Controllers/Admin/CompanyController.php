@@ -127,6 +127,8 @@ class CompanyController extends Controller
     {
         $actingCompany->stop();
 
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'You have stopped managing the business.']);
+
         return to_route('admin.companies.index');
     }
 

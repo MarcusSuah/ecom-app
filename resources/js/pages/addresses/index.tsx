@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import addressRoutes from '@/routes/addresses';
 import type { CustomerLocation, Neighbourhood } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type SavedAddress = CustomerLocation & { id: number; is_default: boolean };
 
@@ -134,7 +135,7 @@ export default function Addresses({
                     <div className="flex flex-wrap items-end gap-3">
                         <div className="grid min-w-48 flex-1 gap-1">
                             <Label htmlFor="neighbourhood">Neighbourhood</Label>
-                            <select
+                            <SelectField
                                 id="neighbourhood"
                                 className={selectClass}
                                 defaultValue=""
@@ -161,7 +162,7 @@ export default function Addresses({
                                         {place.name}
                                     </option>
                                 ))}
-                            </select>
+                            </SelectField>
                         </div>
                         <Button
                             type="button"

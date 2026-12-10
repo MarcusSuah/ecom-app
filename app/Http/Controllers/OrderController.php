@@ -109,6 +109,8 @@ class OrderController extends Controller
 
         $stateMachine->transition($order, OrderStatus::CANCELLED, $request->user(), 'Cancelled by the buyer');
 
+        Inertia::flash('toast', ['type' => 'success', 'message' => "Order {$order->number} has been cancelled."]);
+
         return back();
     }
 

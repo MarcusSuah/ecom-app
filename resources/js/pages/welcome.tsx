@@ -1,11 +1,10 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { type FormEvent, useMemo, useState } from 'react';
 import { ListedPrice } from '@/components/approx-price';
 import { ProductCard } from '@/components/product-card';
 import { ShopCard } from '@/components/shop-card';
 import type { ShopCardData } from '@/components/shop-card';
 import { ShowMoreList } from '@/components/storefront/show-more-list';
-import { useStorefrontPanels } from '@/components/storefront/storefront-panels';
 import {
     RfqForm,
     type RfqFormOptions,
@@ -14,8 +13,7 @@ import {
 } from '@/components/rfq-form';
 import { VerifiedMark } from '@/components/storefront/verified-mark';
 import { hueStyle, initials } from '@/lib/hue';
-import { home, login } from '@/routes';
-import cartRoutes from '@/routes/cart';
+import { home } from '@/routes';
 import { update as updateLocation } from '@/routes/location';
 import { index as productsIndex } from '@/routes/products';
 import { create as requestQuote } from '@/routes/rfqs';
@@ -27,8 +25,8 @@ import type {
     DeliveryEstimate,
     Neighbourhood,
     ProductCard as ProductCardData,
-    SharedData,
 } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type Supplier = CompanySummary & {
     listed_products: number;
@@ -375,9 +373,7 @@ function LocalSection({
     roadFactor: number;
     onDelivers: (value: boolean) => void;
 }) {
-    const { auth } = usePage<SharedData>().props;
     const [chip, setChip] = useState('all');
-    const [quantities, setQuantities] = useState<Record<number, number>>({});
     const [needsArea, setNeedsArea] = useState(false);
 
     const chips = useMemo(
@@ -420,28 +416,6 @@ function LocalSection({
         onDelivers(checked);
     };
 
-    const { openLocalOrder } = useStorefrontPanels();
-
-    const add = (item: LocalItem) => {
-        if (!auth.user) {
-            router.visit(login.url());
-
-            return;
-        }
-
-        router.post(
-            cartRoutes.items.store.url(item.id),
-            { quantity: quantities[item.id] ?? 1 },
-            {
-                preserveScroll: true,
-                onSuccess: () => {
-                    setQuantities({ ...quantities, [item.id]: 1 });
-                    openLocalOrder();
-                },
-            },
-        );
-    };
-
     return (
         <section
             id="local"
@@ -454,7 +428,7 @@ function LocalSection({
                 aside={
                     <label className="sf-label min-w-[220px]" htmlFor="area">
                         Deliver to
-                        <select
+                        <SelectField
                             id="area"
                             className="sf-input"
                             value={currentArea}
@@ -471,7 +445,7 @@ function LocalSection({
                                     {area.name}
                                 </option>
                             ))}
-                        </select>
+                        </SelectField>
                     </label>
                 }
             />
@@ -542,200 +516,58 @@ function LocalSection({
                 <ShowMoreList
                     data="localItems"
                     label="shop items"
-                    className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3.5"
+                    className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-3.5"
                 >
-                    {visible.map((item) => {
-                        const delivery = item.shop.delivery;
-                        const out = item.stock_status === 'out_of_stock';
-
-                        return (
-                            <li key={item.id}>
-                                <article className="sf-card h-full">
-                                    <Link
-                                        href={shopShow(item.shop.slug)}
-                                        className="sf-thumb"
-                                        style={hueStyle(item.shop.slug)}
-                                        aria-label={`${item.name} at ${item.shop.name}`}
-                                    >
-                                        {item.image_url && (
-                                            <img
-                                                src={item.image_url}
-                                                alt=""
-                                                loading="lazy"
-                                                decoding="async"
-                                                width={400}
-                                                height={300}
-                                            />
-                                        )}
-                                        <span className="sf-tag">
-                                            {item.category.name}
+                    {visible.map((item) => (
+                        <li key={item.id}>
+                            <article className="sf-card h-full">
+                                <Link
+                                    href={shopShow(item.shop.slug)}
+                                    className="sf-thumb"
+                                    style={hueStyle(item.shop.slug)}
+                                    aria-label={
+                                        item.image_url ? undefined : item.name
+                                    }
+                                >
+                                    {item.image_url ? (
+                                        <img
+                                            src={item.image_url}
+                                            alt={item.name}
+                                            loading="lazy"
+                                            decoding="async"
+                                            width={400}
+                                            height={300}
+                                        />
+                                    ) : (
+                                        <span
+                                            className="sf-glyph"
+                                            aria-hidden="true"
+                                        >
+                                            {initials(item.category.name)}
                                         </span>
-                                        {!item.image_url && (
-                                            <span
-                                                className="sf-glyph"
-                                                aria-hidden="true"
-                                            >
-                                                {initials(item.category.name)}
-                                            </span>
-                                        )}
-                                    </Link>
-                                    <div className="flex flex-1 flex-col gap-2 px-3.5 pt-3 pb-3.5">
-                                        <h3 className="text-[16.5px] leading-tight font-semibold tracking-[-0.01em]">
+                                    )}
+                                </Link>
+                                <div className="flex flex-1 flex-col gap-1.5 px-3 pt-2.5 pb-3 sm:gap-2 sm:px-3.5 sm:pt-3 sm:pb-3.5">
+                                    <h3 className="line-clamp-2 text-[15px] leading-tight font-semibold tracking-[-0.01em] sm:text-[16.5px]">
+                                        <Link
+                                            href={shopShow(item.shop.slug)}
+                                            className="hover:underline"
+                                        >
                                             {item.name}
-                                        </h3>
-                                        <div>
-                                            <div className="sf-price">
-                                                {item.price}
-                                            </div>
-                                            <ListedPrice
-                                                value={item.price_listed}
-                                            />
+                                        </Link>
+                                    </h3>
+                                    <div className="mt-auto">
+                                        <div className="sf-price">
+                                            {item.price}
                                         </div>
-                                        <div className="sf-meta">
-                                            <Link
-                                                href={shopShow(item.shop.slug)}
-                                                className="hover:underline"
-                                            >
-                                                {item.shop.name}
-                                            </Link>
-                                            <span>
-                                                {item.shop.is_open
-                                                    ? 'Open now'
-                                                    : 'Closed now'}
-                                            </span>
-                                        </div>
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {delivery && (
-                                                <span className="sf-pill">
-                                                    {delivery.distance_km.toFixed(
-                                                        1,
-                                                    )}{' '}
-                                                    km away
-                                                </span>
-                                            )}
-                                            {!item.shop.offers_delivery ? (
-                                                <span className="sf-pill sf-pill-no">
-                                                    Pickup only
-                                                </span>
-                                            ) : delivery ? (
-                                                delivery.deliverable ? (
-                                                    <span className="sf-pill sf-pill-ok">
-                                                        Delivery{' '}
-                                                        {delivery.formatted_fee}
-                                                    </span>
-                                                ) : (
-                                                    <span className="sf-pill sf-pill-no">
-                                                        Pickup only here
-                                                    </span>
-                                                )
-                                            ) : (
-                                                <span className="sf-pill">
-                                                    Delivery from{' '}
-                                                    {item.shop.base_fee}
-                                                </span>
-                                            )}
-                                            <span
-                                                className={
-                                                    out
-                                                        ? 'sf-pill sf-pill-bad'
-                                                        : item.stock_status ===
-                                                            'low_stock'
-                                                          ? 'sf-pill sf-pill-no'
-                                                          : 'sf-pill sf-pill-ok'
-                                                }
-                                            >
-                                                {item.stock_label}
-                                            </span>
-                                            {item.units_sold > 0 && (
-                                                <span className="sf-pill">
-                                                    {item.units_sold} sold
-                                                </span>
-                                            )}
-                                        </div>
-                                        <div className="mt-auto flex flex-wrap items-center gap-2">
-                                            <div className="sf-step">
-                                                <button
-                                                    type="button"
-                                                    aria-label="Decrease quantity"
-                                                    onClick={() =>
-                                                        setQuantities({
-                                                            ...quantities,
-                                                            [item.id]: Math.max(
-                                                                1,
-                                                                (quantities[
-                                                                    item.id
-                                                                ] ?? 1) - 1,
-                                                            ),
-                                                        })
-                                                    }
-                                                >
-                                                    −
-                                                </button>
-                                                <input
-                                                    type="number"
-                                                    min={1}
-                                                    value={
-                                                        quantities[item.id] ?? 1
-                                                    }
-                                                    onChange={(event) =>
-                                                        setQuantities({
-                                                            ...quantities,
-                                                            [item.id]: Math.min(
-                                                                Math.max(
-                                                                    1,
-                                                                    item.stock,
-                                                                ),
-                                                                Math.max(
-                                                                    1,
-                                                                    Number.parseInt(
-                                                                        event
-                                                                            .target
-                                                                            .value,
-                                                                        15,
-                                                                    ) || 1,
-                                                                ),
-                                                            ),
-                                                        })
-                                                    }
-                                                    aria-label={`Quantity of ${item.name}`}
-                                                />
-                                                <button
-                                                    type="button"
-                                                    aria-label="Increase quantity"
-                                                    onClick={() =>
-                                                        setQuantities({
-                                                            ...quantities,
-                                                            [item.id]: Math.min(
-                                                                Math.max(
-                                                                    1,
-                                                                    item.stock,
-                                                                ),
-                                                                (quantities[
-                                                                    item.id
-                                                                ] ?? 1) + 1,
-                                                            ),
-                                                        })
-                                                    }
-                                                >
-                                                    +
-                                                </button>
-                                            </div>
-                                            <button
-                                                type="button"
-                                                className="sf-btn sf-btn-sm sf-btn-primary"
-                                                disabled={out}
-                                                onClick={() => add(item)}
-                                            >
-                                                {out
-                                                    ? 'Out of stock'
-                                                    : 'Add to order'}
-                                            </button>
-                                        </div>
+                                        <ListedPrice
+                                            value={item.price_listed}
+                                        />
                                     </div>
-                                </article>
-                            </li>
-                        );
-                    })}
+                                </div>
+                            </article>
+                        </li>
+                    ))}
                 </ShowMoreList>
             )}
             <p className="mt-3.5 max-w-[80ch] text-[13px] text-[var(--sf-muted)]">
@@ -772,7 +604,7 @@ function ShopsSection({ shops }: { shops: ShopCardData[] }) {
             <ShowMoreList
                 data="shops"
                 label="shops"
-                className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3.5"
+                className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] sm:gap-3.5"
             >
                 {shops.map((shop) => (
                     <li key={shop.id}>
@@ -799,7 +631,7 @@ function CategoriesSection({
                 title="Wholesale categories"
                 text="Sourcing categories, each with suppliers checked for registration."
             />
-            <ul className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3">
+            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fit,minmax(170px,1fr))] sm:gap-3">
                 {categories.map((category) => (
                     <li key={category.id}>
                         <Link
@@ -934,7 +766,7 @@ function ProductsSection({
                         htmlFor="moq"
                     >
                         Max MOQ
-                        <select
+                        <SelectField
                             id="moq"
                             value={filters.max_moq}
                             onChange={(event) =>
@@ -949,14 +781,14 @@ function ProductsSection({
                                     {Number(value).toLocaleString()}
                                 </option>
                             ))}
-                        </select>
+                        </SelectField>
                     </label>
                     <label
                         className="inline-flex items-center gap-1.5"
                         htmlFor="sort"
                     >
                         Sort
-                        <select
+                        <SelectField
                             id="sort"
                             value={filters.sort}
                             onChange={(event) =>
@@ -973,7 +805,7 @@ function ProductsSection({
                                     {sort.label}
                                 </option>
                             ))}
-                        </select>
+                        </SelectField>
                     </label>
                 </div>
             </div>
@@ -989,7 +821,7 @@ function ProductsSection({
                 <ShowMoreList
                     data="products"
                     label="products"
-                    className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3.5"
+                    className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-3.5"
                 >
                     {products.map((product) => (
                         <li key={product.id}>
@@ -1020,15 +852,15 @@ function SuppliersSection({ suppliers }: { suppliers: Supplier[] }) {
             <ShowMoreList
                 data="suppliers"
                 label="suppliers"
-                className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3.5"
+                className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fit,minmax(280px,1fr))] sm:gap-3.5"
             >
                 {suppliers.map((supplier) => (
                     <li key={supplier.id}>
                         <article
-                            className="sf-panel flex h-full min-w-0 flex-col gap-3 p-4"
+                            className="sf-panel flex h-full min-w-0 flex-col gap-3 p-3 sm:p-4"
                             style={hueStyle(supplier.slug)}
                         >
-                            <div className="flex items-center gap-3">
+                            <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
                                 <span className="sf-avatar" aria-hidden="true">
                                     {supplier.logo_url ? (
                                         <img
@@ -1041,7 +873,7 @@ function SuppliersSection({ suppliers }: { suppliers: Supplier[] }) {
                                     )}
                                 </span>
                                 <div className="min-w-0">
-                                    <h3 className="text-[17px]">
+                                    <h3 className="text-[15px] break-words sm:text-[17px]">
                                         <Link
                                             href={supplierShow(supplier.slug)}
                                             className="hover:underline"
@@ -1068,7 +900,7 @@ function SuppliersSection({ suppliers }: { suppliers: Supplier[] }) {
                                     </span>
                                 )}
                             </div>
-                            <dl className="sf-dl grid grid-cols-2 gap-x-3 gap-y-2">
+                            <dl className="sf-dl grid gap-x-3 gap-y-2 sm:grid-cols-2">
                                 <div>
                                     <dt>On the marketplace since</dt>
                                     <dd>

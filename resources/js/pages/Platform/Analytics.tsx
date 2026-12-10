@@ -14,7 +14,7 @@ import {
     RangePicker,
     RevenueChart,
 } from '@/components/dashboard/charts';
-import type { Trend } from '@/components/dashboard/charts';
+import { KpiGrid, type Trend } from '@/components/dashboard/charts';
 import Heading from '@/components/heading';
 import { PeriodFilter } from '@/components/reports/period-filter';
 import {
@@ -199,50 +199,57 @@ export default function PlatformAnalytics({
                     </div>
                     <RatesUsed rates={rates} />
 
-                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    <KpiGrid className="sm:grid-cols-2 xl:grid-cols-4">
                         <KpiCard
                             icon={Banknote}
+                            color="green"
                             label="Sales"
                             value={totals.gmv}
                             hint={`${totals.orders.toLocaleString()} paid orders · ${totals.refunds} refunded`}
                         />
                         <KpiCard
                             icon={Percent}
+                            color="blue"
                             label="Commission"
                             value={totals.commission}
                             hint="Marketplace revenue, seller expense"
                         />
                         <KpiCard
                             icon={ShoppingBag}
+                            color="violet"
                             label="Seller plan fees"
                             value={totals.seller_plans}
                             hint="Marketplace revenue, seller expense"
                         />
                         <KpiCard
                             icon={Landmark}
+                            color="amber"
                             label="VAT in sales"
                             value={totals.vat}
                             hint="At each marketplace’s rate, included in prices"
                         />
                         <KpiCard
                             icon={Receipt}
+                            color="rose"
                             label="Platform fees paid"
                             value={totals.platform_fees}
                             hint="Marketplace plan invoices in the period"
                         />
                         <KpiCard
                             icon={Repeat}
+                            color="teal"
                             label="Monthly plan revenue"
                             value={totals.mrr}
                             hint="Marketplace plans, today"
                         />
                         <KpiCard
                             icon={Store}
+                            color="sky"
                             label="Marketplaces"
                             value={totals.marketplaces.toLocaleString()}
                             hint={`${totals.sellers.toLocaleString()} sellers · ${totals.members.toLocaleString()} members`}
                         />
-                    </div>
+                    </KpiGrid>
 
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div

@@ -95,7 +95,7 @@ export default function ShopsIndex({
                             : 'No shops yet.'}
                     </p>
                 ) : (
-                    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
                         {shops.data.map((shop) => (
                             <li key={shop.id}>
                                 <ShopCard shop={shop} />

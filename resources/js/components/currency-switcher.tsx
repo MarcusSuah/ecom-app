@@ -1,6 +1,7 @@
 import { router, usePage } from '@inertiajs/react';
 import { update as updateCurrency } from '@/routes/currency';
 import type { SharedData } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 /**
  * Chooses the currency prices are shown in. Remembered for the session and
@@ -16,7 +17,7 @@ export function CurrencySwitcher() {
     return (
         <label className="flex items-center gap-1.5 text-sm">
             <span className="sr-only">Show prices in</span>
-            <select
+            <SelectField
                 value={currency.display}
                 onChange={(event) =>
                     router.put(
@@ -32,7 +33,7 @@ export function CurrencySwitcher() {
                         {option}
                     </option>
                 ))}
-            </select>
+            </SelectField>
         </label>
     );
 }

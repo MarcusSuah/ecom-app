@@ -27,6 +27,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import categoryRoutes from '@/routes/admin/categories';
 import type { Paginated } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type Category = {
     id: number;
@@ -171,7 +172,7 @@ export default function CategoriesIndex({ categories, parentOptions }: Props) {
                                     <Label htmlFor="category-parent">
                                         Parent
                                     </Label>
-                                    <select
+                                    <SelectField
                                         id="category-parent"
                                         value={parentChoice}
                                         onChange={(event) =>
@@ -198,7 +199,7 @@ export default function CategoriesIndex({ categories, parentOptions }: Props) {
                                         <option value={NEW_PARENT}>
                                             + Add a new parent…
                                         </option>
-                                    </select>
+                                    </SelectField>
                                     {parentChoice === NEW_PARENT ? (
                                         <>
                                             <Label

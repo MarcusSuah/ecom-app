@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import settingsRoutes from '@/routes/shop/settings';
 import type { Neighbourhood } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type Hours = Record<string, { open: string; close: string } | null>;
 
@@ -116,7 +117,7 @@ export default function ShopSettings({
                             <Label htmlFor="neighbourhood">
                                 Start from a neighbourhood
                             </Label>
-                            <select
+                            <SelectField
                                 id="neighbourhood"
                                 className={selectClass}
                                 defaultValue=""
@@ -140,7 +141,7 @@ export default function ShopSettings({
                                         {place.name}
                                     </option>
                                 ))}
-                            </select>
+                            </SelectField>
                         </div>
                         <Button
                             type="button"
@@ -234,7 +235,7 @@ export default function ShopSettings({
                     <div className="grid gap-4 sm:grid-cols-3">
                         <div className="grid gap-1">
                             <Label htmlFor="currency">Currency</Label>
-                            <select
+                            <SelectField
                                 id="currency"
                                 className={selectClass}
                                 value={data.currency}
@@ -245,7 +246,7 @@ export default function ShopSettings({
                                 {currencies.map((currency) => (
                                     <option key={currency}>{currency}</option>
                                 ))}
-                            </select>
+                            </SelectField>
                         </div>
                         <div className="grid gap-1">
                             <Label htmlFor="base_fee">Base delivery fee</Label>

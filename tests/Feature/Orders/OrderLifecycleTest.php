@@ -41,7 +41,9 @@ it('moves each kind of order through its own steps', function (OrderType $type, 
     $owner = $order->seller->owner;
 
     foreach ($steps as $status) {
-        $this->actingAs($owner)->patch(route('seller.orders.status', $order), ['status' => $status->value])->assertSessionHasNoErrors();
+        $this->actingAs($owner)->patch(route('seller.orders.status', $order), ['status' => $status->value])
+            ->assertSessionHasNoErrors()
+            ->assertInertiaFlash('toast.message', "Order {$order->number} is now {$status->label()}.");
         expect($order->fresh()->status)->toBe($status);
     }
 })->with([

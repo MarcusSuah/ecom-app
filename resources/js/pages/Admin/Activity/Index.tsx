@@ -41,6 +41,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { usePermissions } from '@/hooks/use-permissions';
 import activityRoutes from '@/routes/admin/activity';
 import type { Paginated } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type Activity = {
     id: number;
@@ -167,7 +168,7 @@ export default function ActivityIndex({
                                     aria-label="Search activity"
                                 />
                             </div>
-                            <select
+                            <SelectField
                                 aria-label="Event"
                                 value={filters.event}
                                 onChange={(event) =>
@@ -181,7 +182,7 @@ export default function ActivityIndex({
                                         {event.replaceAll('_', ' ')}
                                     </option>
                                 ))}
-                            </select>
+                            </SelectField>
                             <label className="flex items-center gap-2 text-sm whitespace-nowrap">
                                 <Switch
                                     checked={filters.suspicious}

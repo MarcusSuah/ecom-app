@@ -22,7 +22,7 @@ export default function Categories({
             <h1 className="mb-6 text-2xl font-semibold">
                 Wholesale categories
             </h1>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
                 {categories.map((category) => (
                     <li
                         key={category.id}
@@ -36,7 +36,7 @@ export default function Categories({
                             href={productsIndex({
                                 query: { category: category.slug },
                             })}
-                            className="sf-display flex items-baseline justify-between gap-2 text-[17px] font-bold hover:underline"
+                            className="sf-display flex flex-wrap items-baseline justify-between gap-x-2 text-[15px] font-bold break-words hover:underline sm:text-[17px]"
                         >
                             {category.name}
                             <span className="text-sm font-normal text-muted-foreground">

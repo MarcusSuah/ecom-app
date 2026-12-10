@@ -6,7 +6,7 @@ import {
     Undo2,
     Wallet,
 } from 'lucide-react';
-import { KpiCard } from '@/components/dashboard/charts';
+import { KpiCard, KpiGrid } from '@/components/dashboard/charts';
 
 export type SalesTotals = {
     currency: string;
@@ -59,44 +59,50 @@ export function SalesTotalsCards({
                             {row.converted && ' · converted at the rate in use'}
                         </h2>
                     )}
-                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <KpiGrid className="sm:grid-cols-2 xl:grid-cols-3">
                         <KpiCard
                             icon={Banknote}
+                            color="green"
                             label="Sales"
                             value={row.gross}
                             hint={`${row.orders.toLocaleString()} orders${row.average ? ` · ${row.average} average` : ''}`}
                         />
                         <KpiCard
                             icon={Percent}
+                            color="blue"
                             label="Commission"
                             value={row.commission}
                             hint="On released payments"
                         />
                         <KpiCard
                             icon={Wallet}
+                            color="violet"
                             label={netLabel}
                             value={row.net}
                             hint={`${row.paid_out} paid out`}
                         />
                         <KpiCard
                             icon={ReceiptText}
+                            color="amber"
                             label="Payouts pending"
                             value={row.pending}
                             hint="Released, not yet paid out"
                         />
                         <KpiCard
                             icon={Landmark}
+                            color="teal"
                             label="VAT in sales"
                             value={row.vat}
                             hint={`At ${row.vat_percent}%, included in prices`}
                         />
                         <KpiCard
                             icon={Undo2}
+                            color="rose"
                             label="Refunded"
                             value={row.refunded}
                             hint={`${row.refunds.toLocaleString()} orders`}
                         />
-                    </div>
+                    </KpiGrid>
                 </section>
             ))}
         </div>

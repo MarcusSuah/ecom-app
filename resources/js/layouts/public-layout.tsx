@@ -35,6 +35,7 @@ import { create as requestQuote } from '@/routes/rfqs';
 import { index as shopsIndex } from '@/routes/shops';
 import { index as suppliersIndex } from '@/routes/suppliers';
 import type { SharedData } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 const links = [
     { title: 'Wholesale products', href: productsIndex() },
@@ -224,7 +225,7 @@ function StorefrontShell({ children }: { children: ReactNode }) {
                         {currency && currency.options.length > 1 && (
                             <>
                                 <label htmlFor="sf-currency">Currency</label>
-                                <select
+                                <SelectField
                                     id="sf-currency"
                                     value={currency.display}
                                     onChange={(event) =>
@@ -243,7 +244,7 @@ function StorefrontShell({ children }: { children: ReactNode }) {
                                             {option}
                                         </option>
                                     ))}
-                                </select>
+                                </SelectField>
                             </>
                         )}
                         <button

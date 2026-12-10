@@ -15,8 +15,11 @@ import {
     Wallet,
 } from 'lucide-react';
 import {
+    comparisonLabel,
+    formatMoney,
     KpiCard,
     type KpiColor,
+    KpiGrid,
     OrdersChart,
     RangePicker,
     RevenueChart,
@@ -219,13 +222,21 @@ export default function AdminDashboard({
                     />
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <KpiGrid className="sm:grid-cols-2 xl:grid-cols-4">
                     <KpiCard
                         icon={TrendingUp}
                         color="green"
                         label="Sales (GMV)"
                         value={kpis.gmv}
                         change={kpis.gmv_change}
+                        changeLabel={comparisonLabel(range)}
+                        previous={formatMoney(
+                            trend.previous_revenue,
+                            currency,
+                            currencySubunits,
+                            true,
+                        )}
+                        sparkline={trend.points.map((point) => point.revenue)}
                         hint="paid orders"
                     />
                     <KpiCard
@@ -248,8 +259,11 @@ export default function AdminDashboard({
                         label="Paid orders"
                         value={counts.orders.toLocaleString()}
                         change={kpis.orders_change}
+                        changeLabel={comparisonLabel(range)}
+                        previous={trend.previous_orders.toLocaleString()}
+                        sparkline={trend.points.map((point) => point.orders)}
                     />
-                </div>
+                </KpiGrid>
 
                 <section
                     aria-labelledby="records-heading"
@@ -258,7 +272,7 @@ export default function AdminDashboard({
                     <h2 id="records-heading" className="sr-only">
                         Records
                     </h2>
-                    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                    <KpiGrid className="grid-cols-2 gap-3 md:grid-cols-4">
                         {cards.map((card) => (
                             <KpiCard
                                 key={card.tab}
@@ -275,7 +289,7 @@ export default function AdminDashboard({
                                 onSelect={() => select(card.tab)}
                             />
                         ))}
-                    </div>
+                    </KpiGrid>
 
                     <Card>
                         <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">

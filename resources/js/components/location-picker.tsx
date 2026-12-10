@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { update as updateLocation } from '@/routes/location';
 import addressRoutes from '@/routes/addresses';
 import type { CustomerLocation, Neighbourhood } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 const selectClass =
     'h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
@@ -179,7 +180,7 @@ export function LocationPicker({
             <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2">
                 <div className="grid gap-1 sm:col-span-2">
                     <Label htmlFor="neighbourhood">Neighbourhood</Label>
-                    <select
+                    <SelectField
                         id="neighbourhood"
                         className={selectClass}
                         defaultValue=""
@@ -191,7 +192,7 @@ export function LocationPicker({
                         {neighbourhoods.map((place) => (
                             <option key={place.name}>{place.name}</option>
                         ))}
-                    </select>
+                    </SelectField>
                 </div>
                 <div className="grid gap-1">
                     <Label htmlFor="location-label">Name for this place</Label>

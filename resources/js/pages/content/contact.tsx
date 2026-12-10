@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { store as storeMessage } from '@/routes/contact';
 import { show as contentPage } from '@/routes/pages';
 import type { SharedData } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type Props = {
     topics: { value: string; label: string }[];
@@ -96,7 +97,7 @@ export default function Contact({ topics, defaults, supportEmail }: Props) {
                                     </div>
                                     <div className="grid gap-2">
                                         <Label htmlFor="topic">About</Label>
-                                        <select
+                                        <SelectField
                                             id="topic"
                                             name="topic"
                                             defaultValue={defaults.topic}
@@ -113,7 +114,7 @@ export default function Contact({ topics, defaults, supportEmail }: Props) {
                                                     {topic.label}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </SelectField>
                                         <InputError message={errors.topic} />
                                     </div>
                                 </div>

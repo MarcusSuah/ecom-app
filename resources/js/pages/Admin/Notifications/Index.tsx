@@ -29,6 +29,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { formatDate } from '@/lib/format';
 import notificationRoutes from '@/routes/admin/notifications';
 import type { Paginated } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type Announcement = {
     id: number;
@@ -95,7 +96,7 @@ export default function NotificationsIndex({
                                         <Label htmlFor="audience">
                                             Send to
                                         </Label>
-                                        <select
+                                        <SelectField
                                             id="audience"
                                             name="audience"
                                             className={selectClass}
@@ -110,7 +111,7 @@ export default function NotificationsIndex({
                                                     {audience.count})
                                                 </option>
                                             ))}
-                                        </select>
+                                        </SelectField>
                                         <InputError message={errors.audience} />
                                     </div>
                                     <div className="grid gap-2">

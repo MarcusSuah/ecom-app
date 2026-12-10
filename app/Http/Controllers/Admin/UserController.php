@@ -120,6 +120,8 @@ class UserController extends Controller
             ActivityLogger::log($request, 'update', "Changed the email of user #{$user->id}", $request->user());
         }
 
+        Inertia::flash('toast', ['type' => 'success', 'message' => "{$user->name} has been updated."]);
+
         return back();
     }
 
@@ -139,6 +141,8 @@ class UserController extends Controller
         ])->save();
         $user->notify(new AccountReviewed(approved: true));
 
+        Inertia::flash('toast', ['type' => 'success', 'message' => "{$user->name} is approved and has been emailed."]);
+
         return back();
     }
 
@@ -156,6 +160,8 @@ class UserController extends Controller
         ])->save();
         $user->notify(new AccountReviewed(approved: false, reason: $validated['reason']));
 
+        Inertia::flash('toast', ['type' => 'success', 'message' => "{$user->name} was turned down and has been emailed."]);
+
         return back();
     }
 
@@ -165,6 +171,8 @@ class UserController extends Controller
         Gate::authorize('deactivate', $user);
 
         $user->update(['is_active' => true]);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => "{$user->name} has been activated."]);
 
         return back();
     }
@@ -182,6 +190,8 @@ class UserController extends Controller
         }
 
         $user->update(['is_active' => false]);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => "{$user->name} has been deactivated."]);
 
         return back();
     }
@@ -201,6 +211,8 @@ class UserController extends Controller
         }
 
         $user->delete();
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => "{$user->name} has been deleted."]);
 
         return to_route('admin.users.index');
     }

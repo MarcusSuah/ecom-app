@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import settingsRoutes from '@/routes/admin/settings';
+import { SelectField } from '@/components/select-field';
 
 type SettingsValues = {
     name: string;
@@ -131,7 +132,7 @@ export default function SettingsIndex({
                                         hint="Prices are shown in this currency unless a visitor picks another."
                                         error={errors.default_currency}
                                     >
-                                        <select
+                                        <SelectField
                                             id="default_currency"
                                             name="default_currency"
                                             defaultValue={
@@ -147,7 +148,7 @@ export default function SettingsIndex({
                                                     {currency}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </SelectField>
                                     </Field>
                                     <div className="sm:col-span-2">
                                         <Field
@@ -341,7 +342,7 @@ export default function SettingsIndex({
                                         hint="Approve accounts under Users. Until then people can browse but not sign in to their account pages."
                                         error={errors.require_account_approval}
                                     >
-                                        <select
+                                        <SelectField
                                             id="require_account_approval"
                                             name="require_account_approval"
                                             className={selectClass}
@@ -355,7 +356,7 @@ export default function SettingsIndex({
                                             <option value="0">
                                                 Can use the site straight away
                                             </option>
-                                        </select>
+                                        </SelectField>
                                     </Field>
                                     <Field
                                         id="vat_percent"

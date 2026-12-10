@@ -100,6 +100,8 @@ class NotificationController extends Controller
             ->where('data->tenant_id', $this->currentTenant->id())
             ->update(['read_at' => now()]);
 
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'All notifications are marked as read.']);
+
         return back();
     }
 }

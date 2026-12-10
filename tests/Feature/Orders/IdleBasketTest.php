@@ -38,7 +38,8 @@ it('starts the 10 minutes again whenever the order changes', function () {
     $this->actingAs($customer)->post(route('cart.items.store', $item), ['quantity' => 1]);
 
     $this->travel(8)->minutes();
-    $this->actingAs($customer)->patch(route('cart.items.update', $item), ['quantity' => 3]);
+    $this->actingAs($customer)->patch(route('cart.items.update', $item), ['quantity' => 3])
+        ->assertInertiaFlash('toast.message', "{$item->name} quantity is now 3.");
     $this->travel(8)->minutes();
 
     $this->actingAs($customer)->getJson(route('cart.summary'))->assertJsonPath('groups.0.items.0.quantity', 3);

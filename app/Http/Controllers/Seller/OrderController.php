@@ -74,6 +74,8 @@ class OrderController extends Controller
 
         $stateMachine->transition($order, $status, $request->user());
 
+        Inertia::flash('toast', ['type' => 'success', 'message' => "Order {$order->number} is now {$status->label()}."]);
+
         return back();
     }
 

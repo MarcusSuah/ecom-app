@@ -135,15 +135,19 @@ it('opens the chat dialog with the seller\'s details and its messages as JSON', 
 
     $response = $this->actingAs($member)->postJson(route('conversations.open'), ['company' => $company->slug, 'product_id' => $product->id]);
 
-    $response->assertOk()
+    $response->assertCreated()
         ->assertJsonPath('counterpart.name', $company->name)
         ->assertJsonPath('counterpart.phone', '+250 788 000 111')
         ->assertJsonPath('conversation.product.slug', $product->slug)
         ->assertJsonCount(0, 'messages');
 
+    // Opening the same chat again reuses it rather than creating one.
+    $this->actingAs($member)->postJson(route('conversations.open'), ['company' => $company->slug, 'product_id' => $product->id])
+        ->assertOk();
+
     $conversation = Conversation::sole();
     $this->actingAs($member)->postJson(route('conversations.messages.store', $conversation), ['body' => 'Do you deliver to Huye?'])
-        ->assertOk()
+        ->assertCreated()
         ->assertJsonPath('messages.0.body', 'Do you deliver to Huye?')
         ->assertJsonPath('messages.0.mine', true);
     $this->actingAs($company->owner)->getJson(route('conversations.feed', $conversation))

@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { store as storeRfq } from '@/routes/rfqs';
 import type { SharedData } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 export type RfqFormDefaults = {
     title: string;
@@ -96,7 +97,7 @@ export function RfqForm({
             <div className="grid gap-4 sm:grid-cols-3">
                 <div className="grid gap-2 sm:col-span-1">
                     <Label htmlFor="category_id">Category</Label>
-                    <select
+                    <SelectField
                         id="category_id"
                         className={selectClass}
                         value={data.category_id}
@@ -111,7 +112,7 @@ export function RfqForm({
                                 {category.name}
                             </option>
                         ))}
-                    </select>
+                    </SelectField>
                     <InputError message={errors.category_id} />
                 </div>
                 <div className="grid gap-2">
@@ -131,7 +132,7 @@ export function RfqForm({
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="unit">Unit</Label>
-                    <select
+                    <SelectField
                         id="unit"
                         className={selectClass}
                         value={data.unit}
@@ -144,7 +145,7 @@ export function RfqForm({
                                 {unit.label}
                             </option>
                         ))}
-                    </select>
+                    </SelectField>
                 </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">

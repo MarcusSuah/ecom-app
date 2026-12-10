@@ -10,6 +10,7 @@ import { show as shopShow } from '@/routes/shops';
 import { show as supplierShow } from '@/routes/suppliers';
 import type { SharedData } from '@/types';
 import type { SearchResults } from '@/types/search';
+import { SelectField } from '@/components/select-field';
 
 const MIN_LENGTH = 2;
 
@@ -108,18 +109,18 @@ export function HeaderSearch({ className }: { className?: string }) {
             onKeyDown={(event) => event.key === 'Escape' && setOpen(false)}
         >
             <form role="search" onSubmit={submit} className="sf-searchbar">
-                <select
+                <SelectField
                     aria-label="Category"
                     value={category}
                     onChange={(event) => setCategory(event.target.value)}
                 >
-                    <option value="">All categories</option>
+                    <option value="" >All categories</option>
                     {(storefrontCategories ?? []).map((item) => (
                         <option key={item.slug} value={item.slug}>
                             {item.name}
                         </option>
                     ))}
-                </select>
+                </SelectField>
                 <input
                     type="search"
                     value={query}

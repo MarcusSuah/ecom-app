@@ -198,6 +198,9 @@ class ProductController extends Controller
         $uploads = array_values(Arr::wrap($request->file('images')));
         $addProductImages->handle($product, $uploads);
 
+        $count = count($uploads);
+        Inertia::flash('toast', ['type' => 'success', 'message' => $count === 1 ? '1 photo added.' : "{$count} photos added."]);
+
         return back();
     }
 
@@ -208,6 +211,8 @@ class ProductController extends Controller
 
         Storage::disk('public')->delete([$image->path, $image->thumbnail_path]);
         $image->delete();
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Photo removed.']);
 
         return back();
     }

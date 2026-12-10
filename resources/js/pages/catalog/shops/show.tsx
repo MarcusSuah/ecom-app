@@ -109,7 +109,13 @@ export default function ShopShow({
         router.post(
             cartRoutes.items.store.url(item.id),
             { quantity: Number(quantities[item.id] ?? 1) },
-            { preserveScroll: true, onSuccess: () => openLocalOrder() },
+            {
+                preserveScroll: true,
+                onSuccess: () => {
+                    setViewing(null);
+                    openLocalOrder();
+                },
+            },
         );
     };
 
@@ -169,20 +175,11 @@ export default function ShopShow({
                             This shop has no items yet.
                         </p>
                     ) : (
-                        <ul className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-3.5">
+                        <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(210px,1fr))] sm:gap-3.5">
                             {products.data.map((item) => (
                                 <li key={item.id}>
                                     <ShopItemCard
                                         item={item}
-                                        canOrder={canOrder}
-                                        quantity={quantities[item.id] ?? '1'}
-                                        onQuantity={(value) =>
-                                            setQuantities({
-                                                ...quantities,
-                                                [item.id]: value,
-                                            })
-                                        }
-                                        onAdd={() => add(item)}
                                         onOpen={() => setViewing(item)}
                                     />
                                 </li>
@@ -279,7 +276,21 @@ export default function ShopShow({
                 onOpenChange={(open) => !open && setViewing(null)}
             >
                 <DialogContent className="storefront sm:max-w-2xl">
-                    {viewing && <ShopItemDetail item={viewing} />}
+                    {viewing && (
+                        <ShopItemDetail
+                            item={viewing}
+                            canOrder={canOrder}
+                            quantity={quantities[viewing.id] ?? '1'}
+                            error={errors.quantity}
+                            onQuantity={(value) =>
+                                setQuantities({
+                                    ...quantities,
+                                    [viewing.id]: value,
+                                })
+                            }
+                            onAdd={() => add(viewing)}
+                        />
+                    )}
                 </DialogContent>
             </Dialog>
         </>
@@ -292,23 +303,8 @@ const stockPill: Record<string, string> = {
     out_of_stock: 'sf-pill sf-pill-bad',
 };
 
-function ShopItemCard({
-    item,
-    canOrder,
-    quantity,
-    onQuantity,
-    onAdd,
-    onOpen,
-}: {
-    item: Item;
-    canOrder: boolean;
-    quantity: string;
-    onQuantity: (value: string) => void;
-    onAdd: () => void;
-    onOpen: () => void;
-}) {
-    const out = item.stock_status === 'out_of_stock';
-
+/** One item kept to the essentials: photo, name and price. The rest is in the item dialog. */
+function ShopItemCard({ item, onOpen }: { item: Item; onOpen: () => void }) {
     return (
         <article className="sf-card h-full">
             <button
@@ -316,27 +312,25 @@ function ShopItemCard({
                 className="sf-thumb text-left"
                 style={hueStyle(item.category_slug)}
                 onClick={onOpen}
-                aria-label={`View ${item.name}`}
+                aria-label={item.image_url ? undefined : item.name}
             >
-                {item.image_url && (
+                {item.image_url ? (
                     <img
                         src={item.image_url}
-                        alt=""
+                        alt={item.name}
                         loading="lazy"
                         decoding="async"
                         width={400}
                         height={300}
                     />
-                )}
-                <span className="sf-tag">{item.category}</span>
-                {!item.image_url && (
+                ) : (
                     <span className="sf-glyph" aria-hidden="true">
                         {initials(item.category)}
                     </span>
                 )}
             </button>
-            <div className="flex flex-1 flex-col gap-2 px-3.5 pt-3 pb-3.5">
-                <h3 className="text-[16px] leading-tight font-semibold">
+            <div className="flex flex-1 flex-col gap-1.5 px-3 pt-2.5 pb-3 sm:gap-2 sm:px-3.5 sm:pt-3 sm:pb-3.5">
+                <h3 className="line-clamp-2 text-[15px] leading-tight font-semibold sm:text-[16px]">
                     <button
                         type="button"
                         onClick={onOpen}
@@ -345,67 +339,34 @@ function ShopItemCard({
                         {item.name}
                     </button>
                 </h3>
-                <div>
+                <div className="mt-auto">
                     <div className="sf-price">{item.price}</div>
                     <ListedPrice value={item.price_listed} />
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                    <span className={stockPill[item.stock_status] ?? 'sf-pill'}>
-                        {item.stock_label}
-                    </span>
-                    {item.units_sold > 0 && (
-                        <span className="sf-pill">{item.units_sold} sold</span>
-                    )}
-                    {item.images.length > 1 && (
-                        <span className="sf-pill">
-                            {item.images.length} photos
-                        </span>
-                    )}
-                </div>
-                {canOrder && (
-                    <div className="mt-auto flex items-center gap-2 pt-1">
-                        <Input
-                            type="number"
-                            min={1}
-                            max={Math.max(1, item.stock)}
-                            aria-label={`Quantity of ${item.name}`}
-                            value={quantity}
-                            onChange={(event) =>
-                                onQuantity(
-                                    String(
-                                        Math.min(
-                                            Math.max(1, item.stock),
-                                            Math.max(
-                                                1,
-                                                Number.parseInt(
-                                                    event.target.value,
-                                                    10,
-                                                ) || 1,
-                                            ),
-                                        ),
-                                    ),
-                                )
-                            }
-                            className="w-20"
-                            disabled={out}
-                        />
-                        <button
-                            type="button"
-                            className="sf-btn sf-btn-sm sf-btn-primary flex-1"
-                            onClick={onAdd}
-                            disabled={out}
-                        >
-                            {out ? 'Out of stock' : 'Add to order'}
-                        </button>
-                    </div>
-                )}
             </div>
         </article>
     );
 }
 
-/** The item with all its photos: the featured one first, the rest as thumbnails. */
-function ShopItemDetail({ item }: { item: Item }) {
+/**
+ * The item with all its details: every photo (the featured one first),
+ * price, stock, sales and description, and the quantity to add to the order.
+ */
+function ShopItemDetail({
+    item,
+    canOrder,
+    quantity,
+    error,
+    onQuantity,
+    onAdd,
+}: {
+    item: Item;
+    canOrder: boolean;
+    quantity: string;
+    error?: string;
+    onQuantity: (value: string) => void;
+    onAdd: () => void;
+}) {
     const photos =
         item.images.length > 0
             ? item.images
@@ -413,6 +374,7 @@ function ShopItemDetail({ item }: { item: Item }) {
               ? [{ id: 0, url: item.image_url, thumbnail_url: item.image_url }]
               : [];
     const [active, setActive] = useState(0);
+    const out = item.stock_status === 'out_of_stock';
 
     return (
         <div className="grid gap-5 sm:grid-cols-2">
@@ -442,11 +404,54 @@ function ShopItemDetail({ item }: { item: Item }) {
                     {item.units_sold > 0 && (
                         <span className="sf-pill">{item.units_sold} sold</span>
                     )}
+                    {photos.length > 1 && (
+                        <span className="sf-pill">{photos.length} photos</span>
+                    )}
                 </div>
                 {item.description && (
                     <p className="text-sm whitespace-pre-line text-[var(--sf-muted)]">
                         {item.description}
                     </p>
+                )}
+                {canOrder && (
+                    <div className="space-y-1 pt-1">
+                        <div className="flex items-center gap-2">
+                            <Input
+                                type="number"
+                                min={1}
+                                max={Math.max(1, item.stock)}
+                                aria-label={`Quantity of ${item.name}`}
+                                value={quantity}
+                                onChange={(event) =>
+                                    onQuantity(
+                                        String(
+                                            Math.min(
+                                                Math.max(1, item.stock),
+                                                Math.max(
+                                                    1,
+                                                    Number.parseInt(
+                                                        event.target.value,
+                                                        10,
+                                                    ) || 1,
+                                                ),
+                                            ),
+                                        ),
+                                    )
+                                }
+                                className="w-20"
+                                disabled={out}
+                            />
+                            <button
+                                type="button"
+                                className="sf-btn sf-btn-sm sf-btn-primary flex-1"
+                                onClick={onAdd}
+                                disabled={out}
+                            >
+                                {out ? 'Out of stock' : 'Add to order'}
+                            </button>
+                        </div>
+                        <InputError message={error} />
+                    </div>
                 )}
             </div>
         </div>

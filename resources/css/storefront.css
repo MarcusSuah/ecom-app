@@ -25,7 +25,8 @@
     --sf-shadow: 0 10px 30px rgba(18, 32, 28, 0.12);
     --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
     --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --font-mono:
+        'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
     --background: var(--sf-bg);
     --foreground: var(--sf-ink);
@@ -435,9 +436,21 @@
         justify-content: space-between;
         padding: 10px;
         background:
-            radial-gradient(circle at 20% 25%, hsl(var(--h) 60% calc(var(--sf-tl) + 8%) / 0.9) 0 22%, transparent 23%),
-            radial-gradient(circle at 78% 70%, hsl(var(--h) 55% calc(var(--sf-td) - 12%) / 0.55) 0 30%, transparent 31%),
-            linear-gradient(135deg, hsl(var(--h) 50% var(--sf-tl)), hsl(var(--h) 50% var(--sf-td)));
+            radial-gradient(
+                circle at 20% 25%,
+                hsl(var(--h) 60% calc(var(--sf-tl) + 8%) / 0.9) 0 22%,
+                transparent 23%
+            ),
+            radial-gradient(
+                circle at 78% 70%,
+                hsl(var(--h) 55% calc(var(--sf-td) - 12%) / 0.55) 0 30%,
+                transparent 31%
+            ),
+            linear-gradient(
+                135deg,
+                hsl(var(--h) 50% var(--sf-tl)),
+                hsl(var(--h) 50% var(--sf-td))
+            );
         overflow: hidden;
     }
 
@@ -644,5 +657,71 @@
         .sf-card:hover {
             transform: translateY(-2px);
         }
+    }
+}
+
+/*
+| Select triggers (components/select-field.tsx) carry Tailwind utilities, so
+| their storefront look sits outside the components layer to take effect.
+*/
+.storefront .sf-util [data-slot='select-trigger'] {
+    height: auto;
+    gap: 4px;
+    border: 1px solid color-mix(in srgb, var(--sf-bg) 35%, transparent);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sf-bg);
+    padding: 2px 8px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.storefront .sf-util [data-slot='select-trigger'] svg {
+    color: inherit;
+}
+
+.storefront .sf-searchbar [data-slot='select-trigger'] {
+    height: auto;
+    max-width: 150px;
+    align-self: stretch;
+    border: 0;
+    border-right: 1px solid var(--sf-line);
+    border-radius: 0;
+    background: var(--sf-surface-2);
+    padding: 0 10px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.storefront .sf-filters [data-slot='select-trigger'] {
+    height: auto;
+    border: 1px solid var(--sf-line);
+    border-radius: 8px;
+    background: var(--sf-bg);
+    padding: 6px 8px;
+    box-shadow: none;
+}
+
+.storefront [data-slot='select-trigger'].sf-input {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--sf-line);
+    border-radius: 8px;
+    background: var(--sf-bg);
+    padding: 9px 10px;
+    box-shadow: none;
+}
+
+@media (max-width: 480px) {
+    .storefront .sf-searchbar [data-slot='select-trigger'] {
+        max-width: 96px;
+    }
+}
+
+/* 16px text stops phones zooming into a field when it is tapped. */
+@media (max-width: 767px) {
+    .storefront input:not([type='checkbox'], [type='radio'], [type='range']),
+    .storefront textarea {
+        font-size: 16px;
     }
 }

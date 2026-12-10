@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import orderRoutes from '@/routes/orders';
+import { SelectField } from '@/components/select-field';
 
 type Props = {
     order: OrderDetailData;
@@ -122,7 +123,7 @@ export default function OrderShow({
                                             <Label htmlFor="provider">
                                                 Pay with
                                             </Label>
-                                            <select
+                                            <SelectField
                                                 id="provider"
                                                 name="provider"
                                                 className={selectClass}
@@ -143,7 +144,7 @@ export default function OrderShow({
                                                         </option>
                                                     ),
                                                 )}
-                                            </select>
+                                            </SelectField>
                                             <InputError
                                                 message={payErrors.provider}
                                             />
@@ -264,7 +265,7 @@ export default function OrderShow({
                                         <Label htmlFor="reason">
                                             What went wrong?
                                         </Label>
-                                        <select
+                                        <SelectField
                                             id="reason"
                                             name="reason"
                                             className={selectClass}
@@ -277,7 +278,7 @@ export default function OrderShow({
                                                     {reason.label}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </SelectField>
                                         <InputError
                                             message={disputeErrors.reason}
                                         />

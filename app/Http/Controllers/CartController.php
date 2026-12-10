@@ -71,6 +71,10 @@ class CartController extends Controller
 
         $this->manageCart->update($request->user(), $shopProduct, $validated['quantity']);
 
+        Inertia::flash('toast', ['type' => 'success', 'message' => $validated['quantity'] === 0
+            ? "{$shopProduct->name} was removed from your order."
+            : "{$shopProduct->name} quantity is now {$validated['quantity']}."]);
+
         return back();
     }
 
@@ -78,7 +82,12 @@ class CartController extends Controller
     {
         $validated = $request->validate(['fulfilment' => ['required', Rule::enum(Fulfilment::class)]]);
 
-        $this->manageCart->chooseFulfilment($request->user(), $shop, Fulfilment::from($validated['fulfilment']));
+        $fulfilment = Fulfilment::from($validated['fulfilment']);
+        $this->manageCart->chooseFulfilment($request->user(), $shop, $fulfilment);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => $fulfilment === Fulfilment::DELIVERY
+            ? "{$shop->name} will deliver this order."
+            : "You will collect this order from {$shop->name}."]);
 
         return back();
     }

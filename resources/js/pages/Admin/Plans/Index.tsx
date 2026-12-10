@@ -27,6 +27,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { formatLimit } from '@/lib/format';
 import type { Plan } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type PlanRow = Plan & { price_input: string; subscriptions_count: number };
 
@@ -233,7 +234,7 @@ export default function PlansIndex({
                                         <Label htmlFor="plan-currency">
                                             Currency
                                         </Label>
-                                        <select
+                                        <SelectField
                                             id="plan-currency"
                                             name="currency"
                                             className={selectClass}
@@ -247,14 +248,14 @@ export default function PlansIndex({
                                                     {currency}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </SelectField>
                                         <InputError message={errors.currency} />
                                     </div>
                                     <div className="grid gap-2">
                                         <Label htmlFor="plan-interval">
                                             Billed every
                                         </Label>
-                                        <select
+                                        <SelectField
                                             id="plan-interval"
                                             name="interval"
                                             className={selectClass}
@@ -264,7 +265,7 @@ export default function PlansIndex({
                                         >
                                             <option value="month">Month</option>
                                             <option value="year">Year</option>
-                                        </select>
+                                        </SelectField>
                                         <InputError message={errors.interval} />
                                     </div>
                                 </div>

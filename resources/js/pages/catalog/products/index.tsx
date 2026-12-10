@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { index as productsIndex } from '@/routes/products';
 import type { Paginated, ProductCard as ProductCardData } from '@/types';
+import { SelectField } from '@/components/select-field';
 
 type Filters = {
     q: string;
@@ -94,7 +95,7 @@ export default function ProductsIndex({
                     >
                         <div className="grid gap-1.5">
                             <Label htmlFor="category">Category</Label>
-                            <select
+                            <SelectField
                                 id="category"
                                 className={selectClass}
                                 value={form.category}
@@ -111,7 +112,7 @@ export default function ProductsIndex({
                                         {category.name}
                                     </option>
                                 ))}
-                            </select>
+                            </SelectField>
                         </div>
                         <label className="flex items-center justify-between gap-2 text-sm">
                             Verified suppliers only
@@ -158,7 +159,7 @@ export default function ProductsIndex({
                                     placeholder="Max"
                                 />
                             </div>
-                            <select
+                            <SelectField
                                 aria-label="Price currency"
                                 className={selectClass}
                                 value={form.currency}
@@ -169,7 +170,7 @@ export default function ProductsIndex({
                                 {currencies.map((currency) => (
                                     <option key={currency}>{currency}</option>
                                 ))}
-                            </select>
+                            </SelectField>
                             <p className="text-xs text-muted-foreground">
                                 A price range shows only products priced in this
                                 currency.
@@ -189,7 +190,7 @@ export default function ProductsIndex({
                         <form
                             onSubmit={submit}
                             role="search"
-                            className="flex flex-1 gap-2"
+                            className="flex w-full min-w-0 gap-2 sm:w-auto sm:flex-1"
                         >
                             <Label htmlFor="q" className="sr-only">
                                 Search products
@@ -206,9 +207,9 @@ export default function ProductsIndex({
                             />
                             <Button type="submit">Search</Button>
                         </form>
-                        <div className="grid gap-1">
+                        <div className="grid w-full gap-1 sm:w-48">
                             <Label htmlFor="sort">Sort by</Label>
-                            <select
+                            <SelectField
                                 id="sort"
                                 className={selectClass}
                                 value={form.sort}
@@ -221,7 +222,7 @@ export default function ProductsIndex({
                                         {sort.label}
                                     </option>
                                 ))}
-                            </select>
+                            </SelectField>
                         </div>
                     </div>
 

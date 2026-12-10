@@ -29,10 +29,10 @@ export type ShopCardData = {
 export function ShopCard({ shop }: { shop: ShopCardData }) {
     return (
         <article
-            className="sf-card h-full gap-3 p-4"
+            className="sf-card h-full gap-3 p-3 sm:p-4"
             style={hueStyle(shop.slug)}
         >
-            <div className="flex items-start gap-3">
+            <div className="flex flex-col items-start gap-2 sm:flex-row sm:gap-3">
                 <span className="sf-avatar" aria-hidden="true">
                     {shop.logo_url ? (
                         <img
@@ -48,8 +48,8 @@ export function ShopCard({ shop }: { shop: ShopCardData }) {
                         initials(shop.name)
                     )}
                 </span>
-                <div className="min-w-0">
-                    <h3 className="font-medium">
+                <div className="w-full min-w-0">
+                    <h3 className="font-medium break-words">
                         <Link
                             href={shopShow(shop.slug)}
                             className="hover:underline focus-visible:outline-none"
@@ -77,7 +77,7 @@ export function ShopCard({ shop }: { shop: ShopCardData }) {
                 </div>
             </div>
 
-            <dl className="grid grid-cols-2 gap-2 text-sm">
+            <dl className="grid gap-2 text-sm sm:grid-cols-2">
                 <div>
                     <dt className="text-muted-foreground">Distance</dt>
                     <dd className="font-medium">
@@ -98,7 +98,7 @@ export function ShopCard({ shop }: { shop: ShopCardData }) {
                               : `from ${shop.base_fee}`}
                     </dd>
                 </div>
-                <div className="col-span-2 flex flex-wrap gap-1">
+                <div className="flex flex-wrap gap-1 sm:col-span-2">
                     {shop.offers_pickup && (
                         <Badge variant="secondary">Pickup</Badge>
                     )}
