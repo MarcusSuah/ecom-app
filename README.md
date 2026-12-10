@@ -4,8 +4,34 @@ A multi-tenant B2B and B2C marketplace platform built with Laravel 13, Inertia, 
 
 Each marketplace (tenant) has its own suppliers, shops, categories, seller plans, and platform subscription. See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) for the phased implementation plan.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser["Browser<br/>React + TypeScript + Inertia"]
+    Laravel["Laravel 13<br/>Routes, Controllers, Policies"]
+    Tenant["Tenant Context<br/>IdentifyTenant + BelongsToTenant"]
+    Services["Business Services<br/>Payments, SMS, Currency, Reports"]
+    Database[("MySQL / SQLite<br/>Tenant-scoped data")]
+    Queue["Queues + Scheduler"]
+    Search[("Laravel Scout + Meilisearch")]
+    Realtime["Laravel Reverb / Polling"]
+
+    Browser <-->|Inertia requests| Laravel
+    Laravel --> Tenant
+    Tenant --> Database
+    Laravel --> Services
+    Services --> Database
+    Laravel --> Queue
+    Laravel --> Search
+    Laravel <-->|Events / updates| Realtime
+    Realtime --> Browser
+    Search --> Database
+```
+
 ## Contents
 
+- [Architecture](#architecture)
 - [Requirements](#requirements)
 - [Local setup](#local-setup)
 - [Configuration reference](#configuration-reference)
